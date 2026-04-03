@@ -10,6 +10,8 @@ import {
   Users,
   Zap,
 } from "lucide-react";
+import { FigmaButton } from "./components/FigmaButton";
+import { DesignSystemPage } from "./DesignSystemPage";
 
 // ─── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -1152,10 +1154,44 @@ function Footer() {
 // ─── App ─────────────────────────────────────────────────────────────────────
 
 export function App() {
+  const SHOW_DESIGN_SYSTEM = true;
+  if (SHOW_DESIGN_SYSTEM) return <DesignSystemPage />;
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "var(--surface-primary)" }}>
       <Header />
       <main>
+        {/* Figma button demo row */}
+        <section style={{ padding: "24px 24px 0" }}>
+          <div
+            style={{
+              maxWidth: 1200,
+              margin: "0 auto",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 12,
+              alignItems: "center",
+            }}
+          >
+            <FigmaButton label="Primary" variant="primary" />
+            <FigmaButton label="Neutral" variant="neutral" />
+            <FigmaButton label="Subtle" variant="subtle" />
+            <FigmaButton label="Danger" variant="danger" />
+            <FigmaButton
+              label="검색"
+              icon={<Search size={16} />}
+              variant="primary"
+              size="medium"
+            />
+            <FigmaButton
+              icon={<Bell size={16} />}
+              aria-label="알림"
+              variant="neutral"
+              size="small"
+            />
+            <FigmaButton label="Disabled" variant="primary" disabled />
+          </div>
+        </section>
+
         <HeroSection />
         <CategoryNav />
         <CreatorChannels />
