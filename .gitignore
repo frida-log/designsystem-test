@@ -1,0 +1,20 @@
+# Dependencies
+node_modules
+
+# Build
+dist
+
+# Local / env
+.DS_Store
+*.local
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.idea
+.vscode/*
+!.vscode/extensions.json
