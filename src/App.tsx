@@ -15,6 +15,7 @@ import { FigmaButton } from "./components/FigmaButton";
 import { DesignSystemPage } from "./DesignSystemPage";
 import { LandingPage } from "./pages/LandingPage";
 import { SynapsePage } from "./pages/SynapsePage";
+import { LoginPage } from "./pages/LoginPage";
 
 // ─── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -1157,7 +1158,7 @@ function Footer() {
 // ─── App ─────────────────────────────────────────────────────────────────────
 
 export function App() {
-  const [view, setView] = React.useState<"synapse" | "landing" | "designSystem">("synapse");
+  const [view, setView] = React.useState<"synapse" | "landing" | "designSystem" | "login">("synapse");
 
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "var(--surface-primary)" }}>
@@ -1180,12 +1181,20 @@ export function App() {
           variant={view === "designSystem" ? "primary" : "subtle"}
           onClick={() => setView("designSystem")}
         />
+        <FigmaButton
+          label="로그인"
+          size="small"
+          variant={view === "login" ? "primary" : "subtle"}
+          onClick={() => setView("login")}
+        />
       </div>
 
       {view === "synapse" ? (
         <SynapsePage />
       ) : view === "designSystem" ? (
         <DesignSystemPage />
+      ) : view === "login" ? (
+        <LoginPage />
       ) : (
         <LandingPage />
       )}
